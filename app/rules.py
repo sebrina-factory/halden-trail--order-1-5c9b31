@@ -20,3 +20,9 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
 
 import datetime  # noqa: E402,F401
 import math  # noqa: E402,F401
+
+
+# --- stage: calculate_refund_cap ---
+@helper("Cap refund amount to price paid minus previous refunds.")
+def calculate_refund_cap(price_paid_cents: int, previous_refunds_cents: int) -> int:
+    return max(0, price_paid_cents - previous_refunds_cents)
