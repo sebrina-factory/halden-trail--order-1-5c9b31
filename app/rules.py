@@ -32,3 +32,9 @@ def calculate_refund_cap(price_paid_cents: int, previous_refunds_cents: int) -> 
 @helper("Check if refund amount requires team approval.")
 def needs_team_approval(refund_amount_cents: int) -> bool:
     return refund_amount_cents >= 25000
+
+
+# --- stage: check_handoff_condition ---
+@helper("Determine if ticket must be handed off to the team.")
+def check_handoff_condition(has_injury_or_safety: bool, has_legal_threat: bool, has_payment_dispute: bool, recent_returns_count: int) -> bool:
+    return bool(has_injury_or_safety or has_legal_threat or has_payment_dispute or recent_returns_count > 3)
