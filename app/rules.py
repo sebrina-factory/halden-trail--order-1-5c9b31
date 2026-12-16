@@ -26,3 +26,9 @@ import math  # noqa: E402,F401
 @helper("Cap refund amount to price paid minus previous refunds.")
 def calculate_refund_cap(price_paid_cents: int, previous_refunds_cents: int) -> int:
     return max(0, price_paid_cents - previous_refunds_cents)
+
+
+# --- stage: needs_team_approval ---
+@helper("Check if refund amount requires team approval.")
+def needs_team_approval(refund_amount_cents: int) -> bool:
+    return refund_amount_cents >= 25000
