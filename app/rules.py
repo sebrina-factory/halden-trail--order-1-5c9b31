@@ -44,3 +44,9 @@ def check_handoff_condition(has_injury_or_safety: bool, has_legal_threat: bool, 
 @helper("Calculate prorated refund for partial kit return.")
 def calculate_partial_kit_refund(kit_price_cents: int, part_list_price_cents: int, sum_of_kit_list_prices_cents: int) -> int:
     return (kit_price_cents * part_list_price_cents) // sum_of_kit_list_prices_cents
+
+
+# --- stage: validate_customer_identification ---
+@helper("Verify if customer provided sufficient identification.")
+def validate_customer_identification(has_order_number: bool, has_matching_email: bool) -> bool:
+    return has_order_number and has_matching_email
