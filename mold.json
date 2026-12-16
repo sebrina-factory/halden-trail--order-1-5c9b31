@@ -8,10 +8,10 @@
   "currency": "USD",
   "amounts_in": "cents",
   "approval": {
-    "limit_cents": 25000,
+    "limit_cents": 15000,
     "limit_inclusive": false,
     "channel": "refund-approvals",
-    "source": "ask:tomas#6"
+    "source": "change:halden-change-1"
   },
   "rules": [
     {
@@ -28,7 +28,8 @@
       "numbers": {
         "window_days": 30
       },
-      "source": "ask:ivy#13"
+      "source": "ask:ivy#13",
+      "note": "Still in force. Change halden-change-1 (R1_holiday, R2_holiday) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R2",
@@ -39,7 +40,8 @@
         "window_start": 31,
         "window_end": 60
       },
-      "source": "ask:ivy#11"
+      "source": "ask:ivy#11",
+      "note": "Still in force. Change halden-change-1 (R1_holiday, R2_holiday) adjusts it: follow the change where the two differ, and this rule for everything else."
     },
     {
       "id": "R3",
@@ -112,6 +114,34 @@
       "when": "Partial kit return",
       "then": "Refund at (kit price * part list price / sum of kit list prices)",
       "source": "ask:ivy#19"
+    },
+    {
+      "id": "CHANGE-halden-change-1",
+      "when": "from now on (overrides older rules where they differ)",
+      "then": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+      "source": "change:halden-change-1"
+    },
+    {
+      "id": "R1_holiday",
+      "when": "Unused items in original condition returned within 45 days of delivery for orders delivered from November 15 to December 31",
+      "then": "Issue full refund to original payment method",
+      "numbers": {
+        "window_days": 45,
+        "delivery_start": "November 15",
+        "delivery_end": "December 31"
+      },
+      "source": "change:halden-change-1"
+    },
+    {
+      "id": "R2_holiday",
+      "when": "Unused items returned on day 31 to day 60 (or after day 45 for holiday orders), store credit gets a 10% bonus on the credit amount, after the label fee",
+      "then": "Issue store credit or exchange only, with a 10% bonus on the credit amount after the label fee",
+      "numbers": {
+        "window_start": 31,
+        "window_end": 60,
+        "credit_bonus_percent": 10
+      },
+      "source": "change:halden-change-1"
     }
   ],
   "handoff": [
@@ -166,8 +196,14 @@
   "open_questions": [
     "Confirm if '15% deduction' in R7 is calculated on the item price or the total refund amount."
   ],
-  "mold_version": 1,
+  "mold_version": 2,
   "order_id": "halden-order-1",
   "product_id": "halden-trail--order-1-5c9b31",
-  "checks": []
+  "checks": [],
+  "changes": [
+    {
+      "order_id": "halden-change-1",
+      "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same."
+    }
+  ]
 }
